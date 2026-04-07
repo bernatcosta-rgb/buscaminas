@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buscaminas — Minesweeper</title>
+  <meta name="description" content="Buscaminas clásico con tableros aleatorios. Juego de navegador sin registro ni base de datos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-icon">💣</span>
+      <span class="logo-text">Buscaminas</span>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Difficulty selector -->
+    <section class="difficulty-panel glass-card" id="difficulty-panel">
+      <h1 class="panel-title">Elige dificultad</h1>
+      <div class="difficulty-grid">
+        <button class="diff-btn active" id="btn-easy" data-level="easy" aria-pressed="true">
+          <span class="diff-icon">🌱</span>
+          <span class="diff-name">Principiante</span>
+          <span class="diff-info">9×9 · 10 minas</span>
+        </button>
+        <button class="diff-btn" id="btn-medium" data-level="medium" aria-pressed="false">
+          <span class="diff-icon">⚡</span>
+          <span class="diff-name">Intermedio</span>
+          <span class="diff-info">16×16 · 40 minas</span>
+        </button>
+        <button class="diff-btn" id="btn-hard" data-level="hard" aria-pressed="false">
+          <span class="diff-icon">💀</span>
+          <span class="diff-name">Experto</span>
+          <span class="diff-info">30×16 · 99 minas</span>
+        </button>
+        <button class="diff-btn" id="btn-custom" data-level="custom" aria-pressed="false">
+          <span class="diff-icon">🎛️</span>
+          <span class="diff-name">Personalizado</span>
+          <span class="diff-info">Elige tu tablero</span>
+        </button>
+      </div>
+
+      <!-- Custom settings -->
+      <div class="custom-settings" id="custom-settings" hidden>
+        <div class="custom-row">
+          <label for="custom-rows">Filas</label>
+          <input type="range" id="custom-rows" min="5" max="24" value="10" />
+          <span class="range-val" id="rows-val">10</span>
+        </div>
+        <div class="custom-row">
+          <label for="custom-cols">Columnas</label>
+          <input type="range" id="custom-cols" min="5" max="30" value="10" />
+          <span class="range-val" id="cols-val">10</span>
+        </div>
+        <div class="custom-row">
+          <label for="custom-mines">Minas</label>
+          <input type="range" id="custom-mines" min="1" max="100" value="15" />
+          <span class="range-val" id="mines-val">15</span>
+        </div>
+      </div>
+
+      <button class="play-btn" id="play-btn">
+        <span>¡Jugar!</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M4 3.5l13 6.5-13 6.5V3.5z" fill="currentColor"/>
+        </svg>
+      </button>
+    </section>
+
+    <!-- Game area -->
+    <section class="game-area" id="game-area" hidden>
+      <!-- HUD -->
+      <div class="hud glass-card">
+        <div class="hud-stat" id="mines-display" title="Minas restantes">
+          <span class="hud-icon">💣</span>
+          <span class="hud-value mono" id="mines-count">0</span>
+        </div>
+        <button class="reset-btn" id="reset-btn" title="Nueva partida" aria-label="Nueva partida">
+          <span class="reset-face" id="reset-face">🙂</span>
+        </button>
+        <div class="hud-stat" id="timer-display" title="Tiempo">
+          <span class="hud-icon">⏱️</span>
+          <span class="hud-value mono" id="timer-count">000</span>
+        </div>
+      </div>
+
+      <!-- Board -->
+      <div class="board-wrapper">
+        <div class="board" id="board" role="grid"></div>
+      </div>
+
+      <!-- Controls hint -->
+      <div class="controls-hint">
+        <span>🖱️ Clic izquierdo: revelar</span>
+        <span>🚩 Clic derecho / long-press: bandera</span>
+      </div>
+
+      <!-- Back button -->
+      <button class="back-btn" id="back-btn">← Cambiar dificultad</button>
+    </section>
+  </main>
+
+  <!-- Overlay: win / lose -->
+  <div class="overlay" id="overlay" hidden aria-modal="true" role="dialog">
+    <div class="overlay-card glass-card">
+      <div class="overlay-emoji" id="overlay-emoji"></div>
+      <h2 class="overlay-title" id="overlay-title"></h2>
+      <p class="overlay-sub" id="overlay-sub"></p>
+      <div class="overlay-actions">
+        <button class="play-btn" id="overlay-replay">Jugar de nuevo</button>
+        <button class="back-btn" id="overlay-menu">Menú</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
